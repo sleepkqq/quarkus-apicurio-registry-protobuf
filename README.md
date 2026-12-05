@@ -45,6 +45,7 @@ classes get stripped, so a naive native build fails at runtime with
 <!-- versions:start -->
 | Extension | Quarkus  | Confluent serde | protobuf-java | Java |
 |-----------|----------|-----------------|---------------|------|
+| `1.1.12`  | `3.40.2`   | `8.4.1`         | `4.36.2`      | `21` |
 | `1.1.11`  | `3.40.1.1` | `8.3.2`         | `4.36.2`      | `21` |
 <!-- versions:end -->
 
@@ -66,7 +67,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.sleepkqq.quarkus-apicurio-registry-protobuf:quarkus-apicurio-registry-protobuf:1.1.11")
+    implementation("com.github.sleepkqq.quarkus-apicurio-registry-protobuf:quarkus-apicurio-registry-protobuf:1.1.12")
     implementation("io.quarkus:quarkus-messaging-kafka") // or quarkus-kafka-client
 }
 ```

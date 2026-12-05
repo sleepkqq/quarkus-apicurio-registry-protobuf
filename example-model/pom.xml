@@ -13,7 +13,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <protobuf.version>4.36.2</protobuf.version>
         <kotlin.version>2.4.21</kotlin.version>
-        <protobuf-maven-plugin.version>5.1.11</protobuf-maven-plugin.version>
+        <protobuf-maven-plugin.version>5.1.13</protobuf-maven-plugin.version>
         <compiler-plugin.version>3.16.0</compiler-plugin.version>
     </properties>
 
