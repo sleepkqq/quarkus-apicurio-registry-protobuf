@@ -70,6 +70,9 @@ mvn -f integration-tests/pom.xml verify -Dnative -Dquarkus.native.container-buil
 - **Confluent schema rules**: the protobuf serializer needs the logical-types JAR for native
   provenance projection. Keep the optional schema-rule executors out of its transitive dependencies.
   The imported Jackson BOM keeps Jackson 3 modules and the shared annotations aligned.
+- **Jackson native compatibility**: Quarkus 4.0.1 substitutes `OptionalHandlerFactory` and
+  requires its `CLASS_DOM_DOCUMENT` field. Jackson 3.3 removed that field. Verify native
+  compilation before advancing the Jackson BOM beyond the compatible 3.2 line.
 - **protobuf gencode > runtime**: Apicurio's `schema-util-protobuf` gencode (4.34.1) must be ≤ the
   runtime protobuf-java. The runtime declares the Protobuf jars directly so Gradle consumers
   resolve the managed `${protobuf.version}` as well.
