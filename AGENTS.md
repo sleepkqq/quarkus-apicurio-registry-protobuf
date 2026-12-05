@@ -14,9 +14,9 @@ example-model/       — STANDALONE Maven project (NOT a reactor module): exampl
                        Java- and Kotlin-generated protobuf, consumed by integration-tests
 ```
 
-Coordinates: `com.sleepkqq:quarkus-apicurio-registry-protobuf` (+ `-deployment`). GitHub repo /
-Packages: `sleepkqq/quarkus-apicurio-registry-protobuf`. Java packages are `com.sleepkqq.*`
-(intentionally not renamed to match the groupId).
+Coordinates: `com.github.sleepkqq.quarkus-apicurio-registry-protobuf:quarkus-apicurio-registry-protobuf`
+(+ `-deployment`). GitHub repo and Packages: `sleepkqq/quarkus-apicurio-registry-protobuf`.
+Java packages remain under `com.sleepkqq.*`.
 
 ## Build & test
 
@@ -82,5 +82,5 @@ mvn -f integration-tests/pom.xml verify -Dnative -Dquarkus.native.container-buil
 credentials (a server entry matching the `github` repo id in `~/.m2/settings.xml`).
 
 `jitpack.yml` (JDK 21, `mvn clean install -DskipTests`) lets JitPack build the artifacts on demand.
-JitPack rewrites the groupId to `com.github.sleepkqq.quarkus-apicurio-registry-protobuf`, so the
-deployment artifact is not auto-resolvable there — prefer GitHub Packages for real consumption.
+Quarkus resolves the deployment artifact by the Maven coordinates in the runtime JAR's extension
+descriptor. Verify that JitPack serves the parent POM and both modules under the release tag.
