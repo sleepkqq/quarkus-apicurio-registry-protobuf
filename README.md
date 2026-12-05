@@ -45,7 +45,7 @@ classes get stripped, so a naive native build fails at runtime with
 <!-- versions:start -->
 | Extension | Quarkus  | Confluent serde | protobuf-java | Java |
 |-----------|----------|-----------------|---------------|------|
-| `1.1.12`   | `3.40.2` | `8.3.3`         | `4.36.2`      | `21` |
+| `1.1.13`   | `3.40.2` | `8.3.3`         | `4.36.2`      | `21` |
 <!-- versions:end -->
 
 Registry side: **Apicurio Registry 3.x** via its `ccompat` endpoint
@@ -58,7 +58,7 @@ Registry side: **Apicurio Registry 3.x** via its `ccompat` endpoint
 ## Coordinates
 
 Published through [JitPack](https://jitpack.io/#sleepkqq/quarkus-apicurio-registry-protobuf). The
-version is a git tag or commit hash; JitPack rewrites the groupId to `com.github.<user>.<repo>`:
+Maven coordinates use the release tag as the version.
 
 ```kotlin
 repositories {
@@ -66,15 +66,14 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.sleepkqq.quarkus-apicurio-registry-protobuf:quarkus-apicurio-registry-protobuf:1.1.12")
+    implementation("com.github.sleepkqq.quarkus-apicurio-registry-protobuf:quarkus-apicurio-registry-protobuf:1.1.13")
     implementation("io.quarkus:quarkus-messaging-kafka") // or quarkus-kafka-client
 }
 ```
 
-> Note: JitPack does not preserve the original `com.sleepkqq` groupId, so the extension's
-> *deployment* artifact (referenced by the generated extension descriptor) is not auto-resolvable
-> from JitPack. It works for the common single-jar consumer case; for a strict multi-module setup
-> build from source with `./mvnw install` to get the original `com.sleepkqq:…` coordinates.
+Quarkus resolves the matching deployment artifact from the runtime extension descriptor. The
+extension keeps Confluent's optional schema-rule executors out of the default runtime dependencies
+to stay compatible with the Jackson annotations managed by Quarkus 3.40.
 
 ## Configuration
 
@@ -181,7 +180,8 @@ Build order: `example-model` first, then the integration tests.
 ## CI / Release
 
 - **CI** (`.github/workflows/ci.yml`) — on PRs and pushes to `master`: builds the extension and the
-  example model, runs the JVM integration tests (Docker on the runner).
+  example model, runs the JVM integration tests (Docker on the runner). A manual run also builds
+  the native image and runs its Failsafe integration tests.
 - **Release** (`.github/workflows/release.yml`) — on a tag push: builds and creates a GitHub
   Release with generated notes. Consume the tagged version via
   [JitPack](https://jitpack.io/#sleepkqq/quarkus-apicurio-registry-protobuf).

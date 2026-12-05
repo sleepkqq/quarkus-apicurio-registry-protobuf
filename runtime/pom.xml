@@ -25,6 +25,12 @@
             <artifactId>kafka-schema-registry-logical-types</artifactId>
             <version>${confluent.version}</version>
             <scope>runtime</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>io.confluent</groupId>
+                    <artifactId>kafka-schema-rules</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <!-- Optional commons-compress codec backends (avro -> commons-compress). Provided here so
              consumers inherit them transitively and need no compressor deps of their own. -->

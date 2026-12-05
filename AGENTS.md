@@ -14,9 +14,9 @@ example-model/       — STANDALONE Maven project (NOT a reactor module): exampl
                        Java- and Kotlin-generated protobuf, consumed by integration-tests
 ```
 
-Coordinates: `com.sleepkqq:quarkus-apicurio-registry-protobuf` (+ `-deployment`). GitHub repo /
-Packages: `sleepkqq/quarkus-apicurio-registry-protobuf`. Java packages are `com.sleepkqq.*`
-(intentionally not renamed to match the groupId).
+Coordinates: `com.github.sleepkqq.quarkus-apicurio-registry-protobuf:quarkus-apicurio-registry-protobuf`
+(+ `-deployment`). GitHub repo and Packages: `sleepkqq/quarkus-apicurio-registry-protobuf`.
+Java packages remain under `com.sleepkqq.*`.
 
 ## Build & test
 
@@ -66,6 +66,9 @@ mvn -f integration-tests/pom.xml verify -Dnative -Dquarkus.native.container-buil
   from Confluent's own `kafka-clients` 8.4.0-ccs, which the Quarkus BOM-managed `kafka-clients`
   (4.2.1) lacks. `${confluent.version}` stays on the newest 8.3.x until the BOM ships a compatible
   client.
+- **Confluent schema rules**: the protobuf serializer needs the logical-types JAR for native
+  provenance projection. Keep the optional schema-rule executors out of its transitive dependencies.
+  Their JSONata runtime brings Jackson 3, which requires newer annotations than Quarkus 3.40 manages.
 - **protobuf gencode > runtime**: Apicurio's `schema-util-protobuf` gencode (4.34.1) must be ≤ the
   runtime protobuf-java; explicit dependencyManagement pins `protobuf-java` to `${protobuf.version}`.
 - **Docker ≥ 25/29 vs Testcontainers**: docker-java negotiates API 1.32 (rejected). The IT pins
@@ -79,5 +82,5 @@ mvn -f integration-tests/pom.xml verify -Dnative -Dquarkus.native.container-buil
 credentials (a server entry matching the `github` repo id in `~/.m2/settings.xml`).
 
 `jitpack.yml` (JDK 21, `mvn clean install -DskipTests`) lets JitPack build the artifacts on demand.
-JitPack rewrites the groupId to `com.github.sleepkqq.quarkus-apicurio-registry-protobuf`, so the
-deployment artifact is not auto-resolvable there — prefer GitHub Packages for real consumption.
+Quarkus resolves the deployment artifact by the Maven coordinates in the runtime JAR's extension
+descriptor. Verify that JitPack serves the parent POM and both modules under the release tag.
