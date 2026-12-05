@@ -19,6 +19,13 @@
             <groupId>io.confluent</groupId>
             <artifactId>kafka-protobuf-serializer</artifactId>
         </dependency>
+        <!-- Native analysis links the serializer's provenance projection. -->
+        <dependency>
+            <groupId>io.confluent</groupId>
+            <artifactId>kafka-schema-registry-logical-types</artifactId>
+            <version>${confluent.version}</version>
+            <scope>runtime</scope>
+        </dependency>
         <!-- Optional commons-compress codec backends (avro -> commons-compress). Provided here so
              consumers inherit them transitively and need no compressor deps of their own. -->
         <dependency>

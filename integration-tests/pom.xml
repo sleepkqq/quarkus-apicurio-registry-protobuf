@@ -13,7 +13,7 @@
     <properties>
         <skipITs>true</skipITs>
         <testcontainers.version>2.0.5</testcontainers.version>
-        <apicurio.image>apicurio/apicurio-registry:3.3.3</apicurio.image>
+        <apicurio.image>apicurio/apicurio-registry:${apicurio.version}</apicurio.image>
         <catalog-model.version>1.0.0-SNAPSHOT</catalog-model.version>
     </properties>
 

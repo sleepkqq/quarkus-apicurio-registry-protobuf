@@ -10,7 +10,7 @@ import io.quarkus.test.common.QuarkusTestResourceLifecycleManager;
 
 public class ApicurioRegistryTestResource implements QuarkusTestResourceLifecycleManager {
 
-	private static final String IMAGE = System.getProperty("apicurio.image", "apicurio/apicurio-registry:3.2.4");
+	private static final String IMAGE = System.getProperty("apicurio.image", "apicurio/apicurio-registry:3.3.6");
 	private static final int PORT = 8080;
 
 	private GenericContainer<?> registry;
