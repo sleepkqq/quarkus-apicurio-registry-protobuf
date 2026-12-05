@@ -38,4 +38,5 @@ jobs:
         run: >-
           ./mvnw -B -f integration-tests/pom.xml verify
           -Dnative -Dquarkus.native.container-build=true
+          -Dnative.surefire.skip=true
           -Dquarkus.native.native-image-xmx=8g

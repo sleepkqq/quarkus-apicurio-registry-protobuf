@@ -180,7 +180,8 @@ Build order: `example-model` first, then the integration tests.
 ## CI / Release
 
 - **CI** (`.github/workflows/ci.yml`) — on PRs and pushes to `master`: builds the extension and the
-  example model, runs the JVM integration tests (Docker on the runner).
+  example model, runs the JVM integration tests (Docker on the runner). A manual run also builds
+  the native image and runs its Failsafe integration tests.
 - **Release** (`.github/workflows/release.yml`) — on a tag push: builds and creates a GitHub
   Release with generated notes. Consume the tagged version via
   [JitPack](https://jitpack.io/#sleepkqq/quarkus-apicurio-registry-protobuf).
