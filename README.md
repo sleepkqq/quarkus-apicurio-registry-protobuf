@@ -45,7 +45,7 @@ classes get stripped, so a naive native build fails at runtime with
 <!-- versions:start -->
 | Extension | Quarkus  | Confluent serde | protobuf-java | Java |
 |-----------|----------|-----------------|---------------|------|
-| `1.1.13`   | `3.40.2` | `8.3.3`         | `4.36.2`      | `21` |
+| `1.2.0`   | `4.0.1` | `8.4.1`         | `4.36.2`      | `21` |
 <!-- versions:end -->
 
 Registry side: **Apicurio Registry 3.x** via its `ccompat` endpoint
@@ -66,14 +66,16 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.sleepkqq.quarkus-apicurio-registry-protobuf:quarkus-apicurio-registry-protobuf:1.1.13")
+    implementation("com.github.sleepkqq.quarkus-apicurio-registry-protobuf:quarkus-apicurio-registry-protobuf:1.2.0")
     implementation("io.quarkus:quarkus-messaging-kafka") // or quarkus-kafka-client
 }
 ```
 
-Quarkus resolves the matching deployment artifact from the runtime extension descriptor. The
-extension keeps Confluent's optional schema-rule executors out of the default runtime dependencies
-to stay compatible with the Jackson annotations managed by Quarkus 3.40.
+Quarkus resolves the matching deployment artifact from the runtime extension descriptor. This
+release targets Quarkus 4 and uses Apache Kafka clients 4.4.0 with Confluent Protobuf serde 8.4.1.
+Import the Quarkus BOM as a Gradle `platform` to resolve the client declared by the extension.
+Maven applications that import the Quarkus BOM should manage `kafka-clients` at 4.4.0 explicitly.
+The extension keeps Confluent's optional schema-rule executors out of the runtime dependencies.
 
 ## Configuration
 

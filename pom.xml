@@ -18,21 +18,20 @@
              build from this value, so it MUST equal the git tag of each release. Bump it together
              with tagging. Do not add a -Drevision override (e.g. in .mvn/maven.config): a stale
              value there silently builds every artifact under the wrong version. -->
-        <revision>1.1.13</revision>
+        <revision>1.2.0</revision>
         <compiler-plugin.version>3.16.0</compiler-plugin.version>
         <flatten-plugin.version>1.10.1</flatten-plugin.version>
         <failsafe-plugin.version>${surefire-plugin.version}</failsafe-plugin.version>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <quarkus.version>3.40.2</quarkus.version>
+        <quarkus.version>4.0.1</quarkus.version>
+        <jackson.version>3.3.0</jackson.version>
         <apicurio.version>3.3.6</apicurio.version>
-        <!-- Confluent 8.4 uses Kafka 4.4's internal ByteUtils. Quarkus 3.40 manages Kafka 4.2. -->
-        <confluent.version>8.3.3</confluent.version>
+        <kafka.version>4.4.0</kafka.version>
+        <confluent.version>8.4.1</confluent.version>
         <!-- Must be >= the protoc gencode bundled in Confluent's kafka-protobuf-provider/-types
-             (8.3.3 -> 4.34.0); protobuf-java 4.x refuses to run gencode newer than the runtime.
-             Confluent serde is the only protobuf dependency here; apicurio.version above is just
-             dependencyManagement alignment and pulls no protobuf gencode. -->
+             because protobuf-java 4.x refuses to run gencode newer than the runtime. -->
         <protobuf.version>4.36.2</protobuf.version>
         <surefire-plugin.version>3.6.1</surefire-plugin.version>
     </properties>
@@ -48,6 +47,13 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
+                <groupId>tools.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${jackson.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
                 <groupId>io.quarkus</groupId>
                 <artifactId>quarkus-bom</artifactId>
                 <version>${quarkus.version}</version>
@@ -55,6 +61,11 @@
                 <scope>import</scope>
             </dependency>
             <!-- Explicit entries override versions coming from imported BOMs (Quarkus/Apicurio). -->
+            <dependency>
+                <groupId>org.apache.kafka</groupId>
+                <artifactId>kafka-clients</artifactId>
+                <version>${kafka.version}</version>
+            </dependency>
             <dependency>
                 <groupId>com.google.protobuf</groupId>
                 <artifactId>protobuf-java</artifactId>
@@ -113,12 +124,6 @@
                 <groupId>io.confluent</groupId>
                 <artifactId>kafka-protobuf-serializer</artifactId>
                 <version>${confluent.version}</version>
-                <exclusions>
-                    <exclusion>
-                        <groupId>org.apache.kafka</groupId>
-                        <artifactId>kafka-clients</artifactId>
-                    </exclusion>
-                </exclusions>
             </dependency>
         </dependencies>
     </dependencyManagement>

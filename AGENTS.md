@@ -27,7 +27,8 @@ mvn -f integration-tests/pom.xml test          # JVM round-trips (Docker require
 mvn -f integration-tests/pom.xml verify -Dnative -Dquarkus.native.container-build=true   # native
 ```
 
-- Native build uses the Mandrel builder image via Docker (`container-build`); no local GraalVM needed.
+- The native integration profile selects Quarkus's UBI 10 GraalVM Community Edition builder
+  for JDK 25 when using Docker (`container-build`).
 - `integration-tests` is NOT in the parent `<modules>` (released separately) — always build it with `-f`.
 - Build `example-model` and install the extension before running the integration tests.
 
@@ -62,15 +63,16 @@ mvn -f integration-tests/pom.xml verify -Dnative -Dquarkus.native.container-buil
   dependency jars only. This is why `example-model` is a standalone build, not a reactor module.
 - **Apicurio version skew**: the 3.2.4 protobuf serde pins older (3.1.x) transitive serde modules;
   the parent pom force-aligns the whole `io.apicurio` serde stack to `${apicurio.version}`.
-- **Confluent serde vs kafka-clients**: 8.4.x needs `org.apache.kafka.common.utils.internals.ByteUtils`
-  from Confluent's own `kafka-clients` 8.4.0-ccs, which the Quarkus BOM-managed `kafka-clients`
-  (4.2.1) lacks. `${confluent.version}` stays on the newest 8.3.x until the BOM ships a compatible
-  client.
+- **Confluent serde and Kafka client**: Confluent 8.4 uses Kafka 4.4's internal `ByteUtils`.
+  The runtime declares the Apache client explicitly to override Quarkus 4.0's Kafka 4.2.2
+  baseline. Exclude the Confluent client from both the serializer and logical-types paths.
+  Verify the consumer's resolved Kafka client and Protobuf round trip after either version changes.
 - **Confluent schema rules**: the protobuf serializer needs the logical-types JAR for native
   provenance projection. Keep the optional schema-rule executors out of its transitive dependencies.
-  Their JSONata runtime brings Jackson 3, which requires newer annotations than Quarkus 3.40 manages.
+  The imported Jackson BOM keeps Jackson 3 modules and the shared annotations aligned.
 - **protobuf gencode > runtime**: Apicurio's `schema-util-protobuf` gencode (4.34.1) must be ≤ the
-  runtime protobuf-java; explicit dependencyManagement pins `protobuf-java` to `${protobuf.version}`.
+  runtime protobuf-java. The runtime declares the Protobuf jars directly so Gradle consumers
+  resolve the managed `${protobuf.version}` as well.
 - **Docker ≥ 25/29 vs Testcontainers**: docker-java negotiates API 1.32 (rejected). The IT pins
   `-Dapi.version=1.43` in the surefire/failsafe `argLine`.
 - Protobuf codegen uses the **ascopes protobuf-maven-plugin** (`kotlinEnabled` for the Kotlin DSL);

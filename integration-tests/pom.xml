@@ -13,7 +13,8 @@
     <properties>
         <skipITs>true</skipITs>
         <testcontainers.version>2.0.5</testcontainers.version>
-        <apicurio.image>apicurio/apicurio-registry:${apicurio.version}</apicurio.image>
+        <apicurio.image>quay.io/apicurio/apicurio-registry:${apicurio.version}</apicurio.image>
+        <kafka.image>apache/kafka-native:${kafka.version}</kafka.image>
         <catalog-model.version>1.0.0-SNAPSHOT</catalog-model.version>
     </properties>
 
@@ -77,7 +78,10 @@
                     <!-- Pin the Docker Remote API so Testcontainers' docker-java does not
                          fall back to 1.32, which recent Docker daemons (>=1.40) reject.
                          argLine reaches the forked test JVM where Dev Services start. -->
-                    <argLine>-Ddocker.host=unix:///var/run/docker.sock -Dapi.version=1.43 -Dapicurio.image=${apicurio.image}</argLine>
+                    <argLine>
+                        -Ddocker.host=unix:///var/run/docker.sock -Dapi.version=1.43
+                        -Dapicurio.image=${apicurio.image} -Dquarkus.kafka.devservices.image-name=${kafka.image}
+                    </argLine>
                 </configuration>
             </plugin>
             <plugin>
@@ -91,7 +95,10 @@
                     </execution>
                 </executions>
                 <configuration>
-                    <argLine>-Ddocker.host=unix:///var/run/docker.sock -Dapi.version=1.43 -Dapicurio.image=${apicurio.image}</argLine>
+                    <argLine>
+                        -Ddocker.host=unix:///var/run/docker.sock -Dapi.version=1.43
+                        -Dapicurio.image=${apicurio.image} -Dquarkus.kafka.devservices.image-name=${kafka.image}
+                    </argLine>
                     <systemPropertyVariables>
                         <native.image.path>${project.build.directory}/${project.build.finalName}-runner</native.image.path>
                         <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
@@ -124,6 +131,7 @@
                 <quarkus.package.jar.enabled>false</quarkus.package.jar.enabled>
                 <skipITs>false</skipITs>
                 <quarkus.native.enabled>true</quarkus.native.enabled>
+                <quarkus.native.builder-image>graalvm</quarkus.native.builder-image>
             </properties>
         </profile>
     </profiles>
