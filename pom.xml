@@ -27,7 +27,6 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <quarkus.version>4.0.1</quarkus.version>
         <apicurio.version>3.3.6</apicurio.version>
-        <kafka.version>4.4.0</kafka.version>
         <confluent.version>8.4.1</confluent.version>
         <!-- Must be >= the protoc gencode bundled in Confluent's kafka-protobuf-provider/-types
              because protobuf-java 4.x refuses to run gencode newer than the runtime. -->
@@ -53,11 +52,6 @@
                 <scope>import</scope>
             </dependency>
             <!-- Explicit entries override versions coming from imported BOMs (Quarkus/Apicurio). -->
-            <dependency>
-                <groupId>org.apache.kafka</groupId>
-                <artifactId>kafka-clients</artifactId>
-                <version>${kafka.version}</version>
-            </dependency>
             <dependency>
                 <groupId>com.google.protobuf</groupId>
                 <artifactId>protobuf-java</artifactId>

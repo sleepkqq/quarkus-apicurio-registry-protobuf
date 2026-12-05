@@ -72,9 +72,9 @@ dependencies {
 ```
 
 Quarkus resolves the matching deployment artifact from the runtime extension descriptor. This
-release targets Quarkus 4 and uses Apache Kafka clients 4.4.0 with Confluent Protobuf serde 8.4.1.
-Import the Quarkus BOM as a Gradle `platform` to resolve the client declared by the extension.
-Maven applications that import the Quarkus BOM should manage `kafka-clients` at 4.4.0 explicitly.
+release uses the Kafka client managed by the Quarkus 4 BOM with Confluent Protobuf serde 8.4.1.
+Keep the Kafka client on the Quarkus-managed version for native builds. Integration tests run
+against an Apache Kafka 4.4.0 broker.
 The extension keeps Confluent's optional schema-rule executors out of the runtime dependencies.
 
 ## Configuration

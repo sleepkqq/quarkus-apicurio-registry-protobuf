@@ -14,7 +14,7 @@
         <skipITs>true</skipITs>
         <testcontainers.version>2.0.5</testcontainers.version>
         <apicurio.image>quay.io/apicurio/apicurio-registry:${apicurio.version}</apicurio.image>
-        <kafka.image>apache/kafka-native:${kafka.version}</kafka.image>
+        <kafka.image>apache/kafka-native:4.4.0</kafka.image>
         <catalog-model.version>1.0.0-SNAPSHOT</catalog-model.version>
     </properties>
 
