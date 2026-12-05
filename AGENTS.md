@@ -66,6 +66,9 @@ mvn -f integration-tests/pom.xml verify -Dnative -Dquarkus.native.container-buil
   from Confluent's own `kafka-clients` 8.4.0-ccs, which the Quarkus BOM-managed `kafka-clients`
   (4.2.1) lacks. `${confluent.version}` stays on the newest 8.3.x until the BOM ships a compatible
   client.
+- **Confluent schema rules**: the protobuf serializer needs the logical-types JAR for native
+  provenance projection. Keep the optional schema-rule executors out of its transitive dependencies.
+  Their JSONata runtime brings Jackson 3, which requires newer annotations than Quarkus 3.40 manages.
 - **protobuf gencode > runtime**: Apicurio's `schema-util-protobuf` gencode (4.34.1) must be ≤ the
   runtime protobuf-java; explicit dependencyManagement pins `protobuf-java` to `${protobuf.version}`.
 - **Docker ≥ 25/29 vs Testcontainers**: docker-java negotiates API 1.32 (rejected). The IT pins
