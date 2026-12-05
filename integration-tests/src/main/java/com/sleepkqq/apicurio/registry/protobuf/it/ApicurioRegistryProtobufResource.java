@@ -3,7 +3,6 @@ package com.sleepkqq.apicurio.registry.protobuf.it;
 import java.time.Duration;
 import java.util.List;
 import java.util.Properties;
-import java.util.UUID;
 
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -12,6 +11,8 @@ import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.clients.producer.ProducerRecord;
+import org.apache.kafka.clients.producer.RecordMetadata;
+import org.apache.kafka.common.TopicPartition;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
@@ -61,11 +62,11 @@ public class ApicurioRegistryProtobufResource {
 	}
 
 	private <T extends Message> T roundtrip(String topic, T message, Class<T> type) throws Exception {
-		produce(topic, message);
-		return consume(topic, type);
+		RecordMetadata sent = produce(topic, message);
+		return consume(sent, type);
 	}
 
-	private <T extends Message> void produce(String topic, T message) throws Exception {
+	private <T extends Message> RecordMetadata produce(String topic, T message) throws Exception {
 		Properties props = new Properties();
 		props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, kafkaBootstrap);
 		props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
@@ -74,16 +75,14 @@ public class ApicurioRegistryProtobufResource {
 		props.put("schema.registry.url", registryUrl);
 
 		try (KafkaProducer<String, T> producer = new KafkaProducer<>(props)) {
-			producer.send(new ProducerRecord<>(topic, "key-1", message)).get();
-			producer.flush();
+			return producer.send(new ProducerRecord<>(topic, "key-1", message)).get();
 		}
 	}
 
-	private <T> T consume(String topic, Class<T> type) {
+	private <T> T consume(RecordMetadata sent, Class<T> type) {
 		Properties props = new Properties();
 		props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, kafkaBootstrap);
-		props.put(ConsumerConfig.GROUP_ID_CONFIG, "it-" + UUID.randomUUID());
-		props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
+		props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
 		props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
 		props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG,
 				"io.confluent.kafka.serializers.protobuf.KafkaProtobufDeserializer");
@@ -91,15 +90,19 @@ public class ApicurioRegistryProtobufResource {
 		props.put("specific.protobuf.value.type", type.getName());
 
 		try (KafkaConsumer<String, T> consumer = new KafkaConsumer<>(props)) {
-			consumer.subscribe(List.of(topic));
+			TopicPartition partition = new TopicPartition(sent.topic(), sent.partition());
+			consumer.assign(List.of(partition));
+			consumer.seek(partition, sent.offset());
 			long deadline = System.currentTimeMillis() + Duration.ofSeconds(30).toMillis();
 			while (System.currentTimeMillis() < deadline) {
 				ConsumerRecords<String, T> records = consumer.poll(Duration.ofSeconds(2));
 				for (ConsumerRecord<String, T> record : records) {
-					return record.value();
+					if (record.offset() == sent.offset()) {
+						return record.value();
+					}
 				}
 			}
-			throw new IllegalStateException("No record consumed within timeout");
+			throw new IllegalStateException("No record consumed at offset " + sent.offset() + " in " + partition);
 		}
 	}
 }
