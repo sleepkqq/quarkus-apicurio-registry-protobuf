@@ -45,8 +45,7 @@ classes get stripped, so a naive native build fails at runtime with
 <!-- versions:start -->
 | Extension | Quarkus  | Confluent serde | protobuf-java | Java |
 |-----------|----------|-----------------|---------------|------|
-| `1.1.12`  | `3.40.2`   | `8.3.3`         | `4.36.2`      | `21` |
-| `1.1.11`  | `3.40.1.1` | `8.3.2`         | `4.36.2`      | `21` |
+| `1.1.12`   | `3.40.2` | `8.3.3`         | `4.36.2`      | `21` |
 <!-- versions:end -->
 
 Registry side: **Apicurio Registry 3.x** via its `ccompat` endpoint
