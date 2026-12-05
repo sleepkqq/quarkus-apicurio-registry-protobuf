@@ -63,10 +63,12 @@ mvn -f integration-tests/pom.xml verify -Dnative -Dquarkus.native.container-buil
   dependency jars only. This is why `example-model` is a standalone build, not a reactor module.
 - **Apicurio version skew**: the 3.2.4 protobuf serde pins older (3.1.x) transitive serde modules;
   the parent pom force-aligns the whole `io.apicurio` serde stack to `${apicurio.version}`.
-- **Confluent serde and Kafka client**: Confluent 8.4 uses Kafka 4.4's internal `ByteUtils`.
-  The runtime declares the Apache client explicitly to override Quarkus 4.0's Kafka 4.2.2
-  baseline. Exclude the Confluent client from both the serializer and logical-types paths.
-  Verify the consumer's resolved Kafka client and Protobuf round trip after either version changes.
+- **Confluent serde and Kafka client**: keep the Kafka client on the Quarkus BOM version.
+  Quarkus 4.0.1 native substitutions reference `AppInfoParser` in its Kafka 4.2.2 package.
+  Confluent serde 8.3.3 uses the `ByteUtils` available in Kafka 4.2.2, while serde 8.4
+  requires the relocated class from Kafka 4.4. Exclude the Confluent client from both
+  the serializer and logical-types paths. Verify the resolved client and Protobuf round
+  trip on the JVM and in native mode after either version changes.
 - **Confluent schema rules**: the protobuf serializer needs the logical-types JAR for native
   provenance projection. Keep the optional schema-rule executors out of its transitive dependencies.
 - **Jackson native compatibility**: use the Jackson line from the Quarkus BOM. Quarkus 4.0.1

@@ -45,7 +45,7 @@ classes get stripped, so a naive native build fails at runtime with
 <!-- versions:start -->
 | Extension | Quarkus  | Confluent serde | protobuf-java | Java |
 |-----------|----------|-----------------|---------------|------|
-| `1.2.0`   | `4.0.1` | `8.4.1`         | `4.36.2`      | `21` |
+| `1.2.0`   | `4.0.1` | `8.3.3`         | `4.36.2`      | `21` |
 <!-- versions:end -->
 
 Registry side: **Apicurio Registry 3.x** via its `ccompat` endpoint
@@ -72,7 +72,7 @@ dependencies {
 ```
 
 Quarkus resolves the matching deployment artifact from the runtime extension descriptor. This
-release uses the Kafka client managed by the Quarkus 4 BOM with Confluent Protobuf serde 8.4.1.
+release uses the Kafka client managed by the Quarkus 4 BOM with Confluent Protobuf serde 8.3.3.
 Keep the Kafka client on the Quarkus-managed version for native builds. Integration tests run
 against an Apache Kafka 4.4.0 broker.
 The extension keeps Confluent's optional schema-rule executors out of the runtime dependencies.
