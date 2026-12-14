@@ -25,13 +25,13 @@
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <quarkus.version>4.0.1</quarkus.version>
-        <apicurio.version>3.3.6</apicurio.version>
-        <confluent.version>8.3.3</confluent.version>
+        <quarkus.version>4.0.2</quarkus.version>
+        <apicurio.version>3.4.0</apicurio.version>
+        <confluent.version>8.4.1</confluent.version>
         <!-- Must be >= the protoc gencode bundled in Confluent's kafka-protobuf-provider/-types
              because protobuf-java 4.x refuses to run gencode newer than the runtime. -->
-        <protobuf.version>4.36.2</protobuf.version>
-        <surefire-plugin.version>3.6.1</surefire-plugin.version>
+        <protobuf.version>4.37.0</protobuf.version>
+        <surefire-plugin.version>3.7.0</surefire-plugin.version>
     </properties>
 
     <distributionManagement>
